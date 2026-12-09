@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="../public/logo-lg.webp" /><link rel="canonical" href="https://luanguiron.com.br/personal-online/" />
+    <title>Personal Online — Luan Guiron</title>
+    <meta name="description" content="Personal online com o Método LG: treino individualizado para gente comum que quer se manter ativa, no seu ritmo. R$ 60/mês no plano de 3 meses ou R$ 90/mês no avulso. Quem é de Sorocaba ganha avaliação de bioimpedância no plano de 3 meses." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f6f5f2;
+        --paper: #fbfaf8;
+        --ink: #211e28;
+        --ink-soft: #55505f;
+        --muted: #8a8494;
+        --line: #ddd9e4;
+        --dark: #211e28;
+        --violet: #6c1fd8;
+        --violet-deep: #5710b8;
+        --lav: #b79cff;
+        --tint: #ede9fa;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+        font-size: 16.5px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { margin: 0; line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; text-transform: uppercase; }
+      p { margin: 0; }
+      a { color: inherit; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+      .label {
+        font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+      }
+      .label .bar { display: inline-block; width: 34px; height: 2px; background: var(--violet); vertical-align: middle; margin-right: 12px; }
+      .label.on-dark { color: #a49eb2; }
+
+      /* ---------- Topo (mesma barra do site) ---------- */
+      .topbar {
+        background: var(--paper); border-bottom: 1px solid var(--line);
+        position: sticky; top: 0; z-index: 30;
+      }
+      .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -0.02em; font-size: 17px; }
+      .lg-mark { font-weight: 900; font-size: 26px; letter-spacing: -0.09em; line-height: 1; }
+      .lg-mark i { font-style: normal; color: var(--violet); }
+      .topnav { display: none; gap: 30px; }
+      @media (min-width: 860px) { .topnav { display: flex; } }
+      .topnav a {
+        text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft);
+        min-height: 40px; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { color: var(--violet); }
+      .topnav a.active { color: var(--violet); border-bottom: 2px solid var(--violet); }
+      .btn-login {
+        border: 1.5px solid var(--violet); color: var(--violet); background: transparent;
+        border-radius: 8px; padding: 9px 22px; font-weight: 700; font-size: 14.5px; text-decoration: none;
+        display: inline-flex; align-items: center; min-height: 42px;
+      }
+      .btn-login:hover { background: var(--violet); color: #fff; }
+
+      /* ---------- Botões do sistema ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
+        background: var(--violet); color: #fff; text-decoration: none;
+        font-weight: 700; font-size: 15.5px;
+        padding: 16px 22px; border-radius: 8px; border: none;
+        transition: background 0.15s ease;
+      }
+      .btn:hover { background: var(--violet-deep); }
+      .btn .arr { font-weight: 400; }
+      .link-under {
+        font-weight: 600; font-size: 15.5px; color: var(--ink); text-decoration: none;
+        border-bottom: 2px solid var(--ink); padding-bottom: 3px;
+        display: inline-block;
+      }
+      .link-under:hover { color: var(--violet); border-color: var(--violet); }
+
+      /* ---------- Cabeçalho da página interna ---------- */
+      .page-head { padding: 44px 0 58px; border-bottom: 1px solid var(--line); }
+      .crumbs { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 40px; }
+      .crumbs a { text-decoration: none; }
+      .crumbs a:hover { color: var(--violet); }
+      .crumbs .sep { margin: 0 10px; color: var(--line); }
+      .crumbs .here { color: var(--violet); }
+      .page-head h1 { font-size: clamp(46px, 7.4vw, 78px); font-weight: 900; margin: 22px 0 22px; }
+      .page-head h1 .v { color: var(--violet); }
+      .page-head .intro { font-size: 18.5px; color: var(--ink-soft); max-width: 620px; margin-bottom: 30px; }
+      .price-anchor {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;
+        font-size: 17px; margin-bottom: 34px;
+      }
+      .price-anchor .from { color: var(--ink-soft); }
+      .price-anchor .val { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; color: var(--violet); }
+      .price-anchor .cond { color: var(--ink-soft); }
+      .head-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+      .head-meta { margin-top: 36px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+      .head-meta::before { content: ""; width: 3px; height: 16px; background: var(--violet); display: inline-block; flex: none; }
+
+      /* ---------- Seções da página ---------- */
+      section.blk { padding: 72px 0; }
+      .sec-grid { display: grid; gap: 22px; }
+      @media (min-width: 920px) { .sec-grid { grid-template-columns: 170px 1fr; gap: 40px; } }
+      .sec-grid > h2, .sec-grid > .sec-main { min-width: 0; }
+      h2.big { font-size: clamp(34px, 5vw, 54px); font-weight: 900; }
+      h2.big .v { color: var(--violet); }
+      .sec-intro { color: var(--ink-soft); font-size: 17.5px; max-width: 640px; margin-top: 18px; }
+
+      /* Colunas A / B / C */
+      .cols { display: grid; gap: 34px; margin-top: 48px; }
+      @media (min-width: 860px) { .cols { grid-template-columns: repeat(3, 1fr); } }
+      .col { border-top: 2px solid var(--line); padding-top: 18px; }
+      .col .k { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+      .col .ico { color: var(--violet); font-size: 30px; font-weight: 800; line-height: 1; display: block; margin: 12px 0 16px; }
+      .col h3 { font-size: 24px; text-transform: none; letter-spacing: -0.02em; margin-bottom: 10px; }
+      .col p { color: var(--ink-soft); font-size: 15.5px; }
+
+      .included { margin-top: 52px; border-top: 2px solid var(--ink); padding-top: 22px; display: grid; gap: 8px 40px; }
+      @media (min-width: 760px) { .included { grid-template-columns: 1fr 1fr; } }
+      .included div { display: flex; gap: 12px; align-items: baseline; padding: 7px 0; color: var(--ink-soft); font-size: 15.5px; }
+      .included .plus { color: var(--violet); font-weight: 800; }
+
+      /* ---------- Como funciona ---------- */
+      .steps { margin-top: 48px; border-top: 2px solid var(--ink); }
+      .step {
+        display: grid; grid-template-columns: 52px 1fr; gap: 6px 20px;
+        padding: 26px 0; border-bottom: 1px solid var(--line);
+      }
+      @media (min-width: 760px) { .step { grid-template-columns: 64px 300px 1fr; align-items: baseline; } }
+      .step .n { font-size: 15px; font-weight: 800; color: var(--violet); letter-spacing: 0.04em; }
+      .step h3 { font-size: clamp(22px, 3vw, 28px); text-transform: none; letter-spacing: -0.02em; }
+      .step p { color: var(--ink-soft); font-size: 15.5px; max-width: 560px; }
+      @media (max-width: 759px) { .step p { grid-column: 2; } }
+
+      .method-strip { margin-top: 44px; background: var(--tint); padding: 28px 28px 24px; }
+      .method-strip .ms-label { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--violet); margin-bottom: 18px; }
+      .method-words { display: flex; flex-wrap: wrap; gap: 10px 0; list-style: none; margin: 0; padding: 0; }
+      .method-words li { font-size: clamp(19px, 2.6vw, 26px); font-weight: 800; letter-spacing: -0.02em; display: inline-flex; align-items: center; }
+      .method-words li:not(:last-child)::after { content: "→"; color: var(--violet); font-weight: 400; margin: 0 14px; font-size: 0.8em; }
+      .method-strip p { color: var(--ink-soft); font-size: 15.5px; max-width: 640px; margin-top: 16px; }
+
+      /* ---------- Sorocaba ---------- */
+      .sorocaba-band { background: var(--dark); color: #f2f0f6; }
+      .sorocaba-band .sec-grid { align-items: start; }
+      .sorocaba-band h2.big .v { color: var(--lav); }
+      .sorocaba-band p { color: #c9c5d4; font-size: 17.5px; max-width: 620px; margin-top: 20px; }
+      .sorocaba-fact {
+        margin-top: 34px; border-top: 1px solid #454152; padding-top: 20px;
+        display: flex; flex-wrap: wrap; gap: 10px 44px;
+      }
+      .sorocaba-fact span { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lav); }
+
+      /* ---------- Planos ---------- */
+      .plans { display: grid; gap: 26px; margin-top: 48px; align-items: stretch; }
+      @media (min-width: 860px) { .plans { grid-template-columns: 1.12fr 1fr; } }
+      .plan-dark { background: var(--dark); color: #f2f0f6; padding: 36px 32px; display: flex; flex-direction: column; }
+      .plan-light { border: 2px solid var(--line); background: var(--paper); padding: 36px 32px; display: flex; flex-direction: column; }
+      .plan-k { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+      .plan-dark .plan-k { color: var(--lav); }
+      .plan-light .plan-k { color: var(--violet); }
+      .price { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 4px; }
+      .price .rs { font-size: 22px; font-weight: 700; }
+      .price .num { font-size: 88px; font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
+      .price .per { font-size: 19px; font-weight: 700; }
+      .plan-dark .per { color: #c9c5d4; }
+      .plan-light .per { color: var(--ink-soft); }
+      .plan-total { font-size: 15px; margin-bottom: 24px; }
+      .plan-dark .plan-total { color: #c9c5d4; }
+      .plan-light .plan-total { color: var(--ink-soft); }
+      .plan-list { list-style: none; margin: 0 0 30px; padding: 22px 0 0; display: grid; gap: 11px; }
+      .plan-dark .plan-list { border-top: 1px solid #454152; }
+      .plan-light .plan-list { border-top: 1px solid var(--line); }
+      .plan-list li { display: flex; gap: 12px; align-items: baseline; font-size: 15.5px; }
+      .plan-list .plus { color: var(--violet); font-weight: 800; }
+      .plan-dark .plan-list .plus { color: var(--lav); }
+      .plan-dark .btn { margin-top: auto; }
+      .plan-light .btn { margin-top: auto; background: transparent; color: var(--violet); border: 2px solid var(--violet); }
+      .plan-light .btn:hover { background: var(--violet); color: #fff; }
+      .plan-note { font-size: 13.5px; margin-top: 14px; text-align: center; }
+      .plan-dark .plan-note { color: #a49eb2; }
+      .plan-light .plan-note { color: var(--ink-soft); }
+
+      /* ---------- FAQ ---------- */
+      .faq-list { margin-top: 40px; border-top: 2px solid var(--ink); }
+      details { border-bottom: 1px solid var(--line); }
+      summary {
+        cursor: pointer; list-style: none; min-height: 56px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        font-weight: 700; font-size: 17px; padding: 16px 2px;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary .pm { color: var(--violet); font-size: 24px; font-weight: 400; flex: none; line-height: 1; }
+      details[open ] summary .pm { transform: rotate(45deg); }
+      details .answer { padding: 0 2px 22px; color: var(--ink-soft); max-width: 680px; }
+      details .answer a { color: var(--violet); font-weight: 600; }
+
+      /* ---------- CTA final do serviço ---------- */
+      .final { background: var(--violet); color: #fff; padding: 72px 0; }
+      .final-grid { display: grid; gap: 30px; }
+      @media (min-width: 860px) { .final-grid { grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start; } }
+      .final h2 { font-size: clamp(40px, 6vw, 64px); font-weight: 900; }
+      .final .f-text { color: #e7ddff; font-size: 17px; max-width: 480px; margin-bottom: 28px; }
+      .final .contact-link {
+        display: inline-block; font-weight: 700; font-size: 18px; color: #fff; text-decoration: none;
+        border-bottom: 2px solid #fff; padding-bottom: 4px; margin-bottom: 20px;
+      }
+      .final .btn { background: #fff; color: var(--violet); width: 100%; margin-top: 6px; }
+      .final .btn:hover { background: var(--tint); }
+      @media (min-width: 860px) { .final .btn { max-width: 480px; } }
+
+      footer { border-top: 1px solid var(--line); padding: 22px 0 30px; }
+      .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    
+/* Revisão LG: clareza, contraste e adaptação ao celular. */
+:root{--violet:#6524c7;--violet-deep:#501b9f;--muted:#68616f}
+.brand img{object-fit:contain;flex-shrink:0}.brand{white-space:nowrap}
+.page-head h1{font-size:clamp(40px,6.3vw,72px);line-height:1.04;max-width:900px}
+.page-head .intro{max-width:620px}.page-head{padding-top:30px}
+.crumbs{margin-bottom:28px}.head-meta{letter-spacing:.05em;line-height:1.7;flex-wrap:wrap}
+.about{background:var(--paper);border-bottom:1px solid var(--line)}
+.signature{margin-top:26px;font-weight:700}.signature span{display:block;font-size:13px;font-weight:400;color:var(--ink-soft)}
+section[id],header[id]{scroll-margin-top:96px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:5px}
+.skip{position:absolute;left:16px;top:-80px;background:white;padding:12px;z-index:99}.skip:focus{top:10px}
+.btn,.btn-login{min-height:48px}.btn{line-height:1.4;gap:10px}.btn .arr{flex-shrink:0}
+.plan-note{overflow-wrap:anywhere}.final .contact-link{overflow-wrap:anywhere;max-width:100%}
+.topnav{gap:18px}.topnav a{letter-spacing:.02em;font-size:12px}
+@media(min-width:860px) and (max-width:1090px){.topnav{display:none}}
+@media(max-width:600px){.wrap{padding:0 20px}.brand{font-size:13px;gap:8px}.brand img{width:32px;height:32px}.btn-login{padding:9px 14px}.topbar .wrap{gap:12px}.page-head{padding-bottom:40px}.intro{font-size:17px!important}.head-cta{align-items:stretch;flex-direction:column;gap:18px}.head-cta .link-under{align-self:flex-start}.head-meta{font-size:11px}section.blk{padding:48px 0}.cols,.steps,.plans{margin-top:28px}.plan-dark,.plan-light{padding:28px 22px}.price .num{font-size:68px}.final{padding:48px 0}.final h2{font-size:38px}.method-strip{padding:22px}.method-words li{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+  <body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+    <!-- TOPO -->
+    <div class="topbar">
+      <div class="wrap">
+        <a class="brand" href="../"><img src="../public/logo-lg.webp" width="40" height="40" alt="LG" /> LUAN GUIRON</a>
+        <nav class="topnav" aria-label="Seções">
+          <a href="#topo" >Personal Online</a>
+          <a href="#para-quem">Para quem é</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#planos">Planos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <a class="btn-login" href="#planos">Começar</a>
+      </div>
+    </div>
+
+<main id="conteudo">
+    <!-- CABEÇALHO DA PÁGINA -->
+    <header class="page-head" id="topo">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Você está em">
+          <a href="../">Início</a><span class="sep">/</span><span class="here" aria-current="page">Personal Online</span>
+        </nav>
+        <p class="label"><span class="bar"></span>Personal Online</p>
+        <h1>Seu treino,<br />com orientação.<br /><span class="v">No seu ritmo.</span></h1>
+        <p class="intro">Personal online com treino individualizado e acompanhamento próximo. Em casa, na academia ou ao ar livre: um plano que considera sua rotina, seu histórico e seus objetivos.</p>
+        <p class="price-anchor"><span class="from">A partir de</span><span class="val">R$ 60/mês</span><span class="cond">no plano de 3 meses</span></p>
+        <div class="head-cta">
+          <a class="btn" href="#planos">Quero começar <span class="arr">↗</span></a>
+          <a class="link-under" href="#como-funciona">Ver como funciona</a>
+        </div>
+        <p class="head-meta">Luan Guiron · Profissional de Educação Física · CREF 173604-G/SP</p>
+      </div>
+    </header>
+
+<section class="blk about" aria-labelledby="professor"><div class="wrap"><div class="sec-grid"><p class="label">Quem acompanha você</p><div class="sec-main"><h2 class="big" id="professor">Prazer,<br /><span class="v">Luan Guiron.</span></h2><p class="sec-intro">Sou profissional de Educação Física. Meu trabalho é entender seu contexto e transformar o treino em um processo que faça sentido para você — com orientação, técnica e progressão.</p><p class="signature">Luan Guiron <span>CREF 173604-G/SP</span></p><p class="sec-intro">Você conversa com quem organiza seu treino. Antes de começar, alinhamos o objetivo, o canal de suporte, os prazos de resposta e como serão os ajustes.</p></div></div></div></section>
+    <!-- 01 / PARA QUEM É -->
+    <section class="blk" id="para-quem" aria-labelledby="para-quem-titulo">
+      <div class="wrap">
+        <div class="sec-grid">
+          <p class="label">01 / Para quem é</p>
+          <div class="sec-main">
+            <h2 class="big" id="para-quem-titulo">Um treino.<br />Sua rotina.<br /><span class="v">Seu ritmo.</span></h2>
+            <p class="sec-intro">Para quem quer começar, voltar a treinar ou encontrar uma rotina mais consistente, com orientação profissional e um plano possível de seguir.</p>
+            <div class="cols">
+              <article class="col">
+                <span class="k">A / Para quem</span>
+                <span class="ico" aria-hidden="true">↗</span>
+                <h3>Quer se manter ativo</h3>
+                <p>Você sabe que precisa se mexer, mas não sabe por onde começar — ou já começou e parou várias vezes. Aqui você começa leve, do seu jeito, e continua: constância antes de intensidade.</p>
+              </article>
+              <article class="col">
+                <span class="k">B / Individual</span>
+                <span class="ico" aria-hidden="true">◎</span>
+                <h3>Treino sob medida</h3>
+                <p>Prescrição individualizada a partir da sua rotina, do seu histórico e das suas limitações. Musculação entra como apoio — uma ferramenta para desenvolver força e capacidade para as atividades do dia a dia.</p>
+              </article>
+              <article class="col">
+                <span class="k">C / Onde você estiver</span>
+                <span class="ico" aria-hidden="true">+</span>
+                <h3>Casa, academia ou ar livre</h3>
+                <p>O treino é montado para o espaço e o tempo que você tem, nos dias e horários que a sua vida permite. Você treina onde estiver e o acompanhamento acontece online, de perto.</p>
+              </article>
+            </div>
+            <div class="included" aria-label="O que está incluído">
+              <div><span class="plus">+</span>Treino individualizado, montado para você</div>
+              <div><span class="plus">+</span>Acompanhamento online durante todo o plano</div>
+              <div><span class="plus">+</span>Suporte para dúvidas sobre os treinos</div>
+              <div><span class="plus">+</span>Ajustes e progressões conforme sua evolução</div>
+              <div><span class="plus">+</span>Orientações de execução para treinar com mais segurança</div>
+              <div><span class="plus">+</span>Reavaliações periódicas do processo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / COMO FUNCIONA -->
+    <section class="blk" id="como-funciona" style="padding-top:0" aria-labelledby="como-titulo">
+      <div class="wrap">
+        <div class="sec-grid">
+          <p class="label">02 / Como funciona</p>
+          <div class="sec-main">
+            <h2 class="big" id="como-titulo">Do primeiro contato<br /><span class="v">ao seu treino.</span></h2>
+            <p class="sec-intro">O processo é simples e começa por uma conversa. A partir daí, cada etapa prepara a próxima — nada de treino solto sem contexto.</p>
+            <div class="steps">
+              <div class="step">
+                <span class="n">01</span>
+                <h3>Conversa inicial</h3>
+                <p>Você chama no Instagram ou pelo e-mail e a gente conversa sobre o que você precisa: sua rotina, seu objetivo e o que já tentou até aqui.</p>
+              </div>
+              <div class="step">
+                <span class="n">02</span>
+                <h3>Avaliação e contexto</h3>
+                <p>Entendo seu momento: histórico, limitações, espaço e tempo disponíveis. É essa leitura que define por onde o seu treino começa.</p>
+              </div>
+              <div class="step">
+                <span class="n">03</span>
+                <h3>Treino montado para você</h3>
+                <p>Você acessa seu treino na área do aluno LG, com exercícios e orientações organizados. Pode registrar as séries, as cargas e as observações de cada dia.</p>
+              </div>
+              <div class="step">
+                <span class="n">04</span>
+                <h3>Acompanhamento e ajustes</h3>
+                <p>Seus registros ficam no histórico para acompanhar o processo. As dúvidas, os ajustes e as reavaliações são combinados conforme o acompanhamento contratado.</p>
+              </div>
+            </div>
+            <div class="method-strip">
+              <p class="ms-label">Por trás do treino · Método LG</p>
+              <ul class="method-words">
+                <li>Entender</li>
+                <li>Selecionar</li>
+                <li>Dominar</li>
+                <li>Progredir</li>
+                <li>Reavaliar</li>
+              </ul>
+              <p>É a sequência que organiza cada treino seu: primeiro compreender o que precisa ser feito; depois dominar o movimento, com técnica antes de carga; então progredir no seu ritmo e reavaliar. A carga é uma ferramenta. O processo é o método.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOROCABA -->
+    <section class="blk sorocaba-band" aria-labelledby="sorocaba-titulo">
+      <div class="wrap">
+        <div class="sec-grid">
+          <p class="label on-dark">Sorocaba</p>
+          <div class="sec-main">
+            <h2 class="big" id="sorocaba-titulo">É de Sorocaba?<br /><span class="v">Bioimpedância inclusa.</span></h2>
+            <p>Quem mora em Sorocaba e fecha o plano de 3 meses ganha uma avaliação de bioimpedância presencial, sem custo extra: estimativas de composição corporal que complementam o acompanhamento. O local, o preparo e a disponibilidade são combinados antes da contratação.</p>
+            <div class="sorocaba-fact">
+              <span>Massa muscular</span>
+              <span>Gordura corporal</span>
+              <span>Água corporal</span>
+              <span>No plano de 3 meses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / PLANOS -->
+    <section class="blk" id="planos" aria-labelledby="planos-titulo">
+      <div class="wrap">
+        <div class="sec-grid">
+          <p class="label">03 / Planos</p>
+          <div class="sec-main">
+            <h2 class="big" id="planos-titulo">Preço simples,<br /><span class="v">para você não parar.</span></h2>
+            <p class="sec-intro">Escolha entre um mês de acompanhamento ou um plano de três meses para dar continuidade ao processo. Antes de contratar, conversamos sobre sua rotina e esclarecemos as condições de pagamento e início do atendimento.</p>
+            <div class="plans">
+              <div class="plan-dark">
+                <span class="plan-k">Plano trimestral · Continuidade</span>
+                <div class="price"><span class="rs">R$</span><span class="num">60</span><span class="per">/mês</span></div>
+                <p class="plan-total">R$ 180 no total · 3 meses de acompanhamento</p>
+                <ul class="plan-list">
+                  <li><span class="plus">+</span>Treino individualizado pelo Método LG</li>
+                  <li><span class="plus">+</span>Acompanhamento online e suporte para dúvidas</li>
+                  <li><span class="plus">+</span>Ajustes e progressões ao longo dos 3 meses</li>
+                  <li><span class="plus">+</span>Bioimpedância inclusa para quem é de Sorocaba</li>
+                </ul>
+                <a class="btn" href="https://www.instagram.com/luanguiron06" target="_blank" rel="noopener">Quero o plano de 3 meses <span class="arr">↗</span></a><a class="plan-note" href="mailto:contato@luanguiron.com.br?subject=Interesse%20no%20personal%20online%20-%203%20meses">Prefiro conversar por e-mail</a>
+                <p class="plan-note">Condições de pagamento e agendamento confirmadas na conversa inicial.</p>
+              </div>
+              <div class="plan-light">
+                <span class="plan-k">Plano avulso</span>
+                <div class="price"><span class="rs">R$</span><span class="num">90</span><span class="per">/mês</span></div>
+                <p class="plan-total">Mês a mês, sem compromisso de permanência</p>
+                <ul class="plan-list">
+                  <li><span class="plus">+</span>Treino individualizado pelo Método LG</li>
+                  <li><span class="plus">+</span>Acompanhamento online e suporte para dúvidas</li>
+                  <li><span class="plus">+</span>Ideal para conhecer o trabalho antes de fechar o trimestre</li>
+                </ul>
+                <a class="btn" href="https://www.instagram.com/luanguiron06" target="_blank" rel="noopener">Quero o plano avulso <span class="arr">↗</span></a><a class="plan-note" href="mailto:contato@luanguiron.com.br?subject=Interesse%20no%20personal%20online%20-%20avulso">Prefiro conversar por e-mail</a>
+                <p class="plan-note">No plano de 3 meses, você economiza R$ 30 por mês.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / PERGUNTAS -->
+    <section class="blk" style="padding-top:0" aria-labelledby="faq-titulo">
+      <div class="wrap">
+        <div class="sec-grid">
+          <p class="label">04 / Perguntas</p>
+          <div class="sec-main">
+            <h2 class="big" id="faq-titulo">Antes de<br /><span class="v">começar.</span></h2>
+            <div class="faq-list">
+              <details>
+                <summary>Preciso de academia para fazer o personal online?<span class="pm" aria-hidden="true">+</span></summary>
+                <p class="answer">Não. O treino é montado para o que você tem: dá para treinar em casa com pouco ou nenhum equipamento, na academia ou ao ar livre. As opções são definidas na avaliação inicial.</p>
+              </details>
+              <details>
+                <summary>Nunca treinei (ou estou parado há muito tempo). Posso começar?<span class="pm" aria-hidden="true">+</span></summary>
+                <p class="answer">Pode — e é justamente para você. O trabalho começa entendendo o seu contexto e dominando o movimento antes de aumentar a carga. Você começa leve, no seu ritmo, e progride com segurança.</p>
+              </details>
+              <details>
+                <summary>Como funciona o acompanhamento à distância?<span class="pm" aria-hidden="true">+</span></summary>
+                <p class="answer">Você recebe seu treino individualizado, treina nos seus horários e mantém contato comigo para tirar dúvidas, relatar como foram os treinos e receber os ajustes. Nas reavaliações, a gente revisa o processo e define os próximos passos.</p>
+              </details>
+              <details>
+                <summary>Por que o plano de 3 meses sai mais barato?<span class="pm" aria-hidden="true">+</span></summary>
+                <p class="answer">O plano trimestral tem um valor mensal equivalente menor para quem escolhe três meses de acompanhamento: R$ 180 no total, em vez de R$ 270 por três meses avulsos. Esse período permite acompanhar o processo e fazer ajustes; a evolução varia de pessoa para pessoa.</p>
+              </details>
+              <details>
+                <summary>Como funciona a avaliação de bioimpedância?<span class="pm" aria-hidden="true">+</span></summary>
+                <p class="answer">É uma avaliação presencial da composição corporal — massa muscular, percentual de gordura e água corporal — feita em Sorocaba. Quem é da cidade e fecha o plano de 3 meses ganha a avaliação sem custo extra, com agendamento e orientações de preparo combinados antes da contratação.</p>
+              </details>
+              <details>
+                <summary>Como eu começo?<span class="pm" aria-hidden="true">+</span></summary>
+                <p class="answer">É só chamar: pelo Instagram <a href="https://www.instagram.com/luanguiron06" target="_blank" rel="noopener">@luanguiron06</a> ou pelo e-mail <a href="mailto:contato@luanguiron.com.br">contato@luanguiron.com.br</a>. A gente faz a conversa inicial, entende seu contexto e seu primeiro treino é montado a partir daí.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final" id="contato" aria-labelledby="final-titulo">
+      <div class="wrap">
+        <div class="final-grid">
+          <h2 id="final-titulo">Comece o seu<br />personal online.</h2>
+          <div>
+            <p class="f-text">Chama no Instagram ou pelo e-mail e conta o que você precisa desenvolver. A gente faz a conversa inicial, entende seu contexto e monta o seu primeiro treino a partir daí — no seu ritmo, onde você estiver.</p>
+            <a class="contact-link" href="mailto:contato@luanguiron.com.br">contato@luanguiron.com.br</a><br />
+            <a class="contact-link" href="https://www.instagram.com/luanguiron06" target="_blank" rel="noopener">@luanguiron06 ↗</a>
+            <a class="btn" href="https://www.instagram.com/luanguiron06" target="_blank" rel="noopener">Conversar sobre o personal online <span class="arr">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</main>
+    <footer>
+      <div class="wrap foot">
+        <span>© 2026 Luan Guiron</span>
+        <span>CREF 173604-G/SP</span>
+        <span>Ciência · Movimento · Evolução</span>
+      </div>
+    </footer>
+
+  </body>
+</html>
