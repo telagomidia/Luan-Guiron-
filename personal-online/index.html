@@ -243,6 +243,14 @@ section[id],header[id]{scroll-margin-top:96px}
 @media(min-width:860px) and (max-width:1090px){.topnav{display:none}}
 @media(max-width:600px){.wrap{padding:0 20px}.brand{font-size:13px;gap:8px}.brand img{width:32px;height:32px}.btn-login{padding:9px 14px}.topbar .wrap{gap:12px}.page-head{padding-bottom:40px}.intro{font-size:17px!important}.head-cta{align-items:stretch;flex-direction:column;gap:18px}.head-cta .link-under{align-self:flex-start}.head-meta{font-size:11px}section.blk{padding:48px 0}.cols,.steps,.plans{margin-top:28px}.plan-dark,.plan-light{padding:28px 22px}.price .num{font-size:68px}.final{padding:48px 0}.final h2{font-size:38px}.method-strip{padding:22px}.method-words li{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Refluxo de texto ampliado: manter conteúdo e controles acessíveis. */
+body { overflow-wrap: anywhere; }
+.topbar .wrap, .topnav, .price { flex-wrap: wrap; row-gap: 4px; }
+.topbar .wrap { padding-block: 6px; }
+.brand { white-space: normal; }
+.btn-login, .price > span { overflow-wrap: normal; }
+.step > *, .sec-grid > *, .plans > * { min-width: 0; }
+section[id], header[id] { scroll-margin-top: max(96px, var(--lg-top-offset, 0px)); }
 </style>
 </head>
   <body><a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -490,5 +498,14 @@ section[id],header[id]{scroll-margin-top:96px}
       </div>
     </footer>
 
+    <script>
+      // Manter os destinos dos links visíveis quando o cabeçalho ganha linhas.
+      const bar = document.querySelector('.topbar');
+      if (bar && 'ResizeObserver' in window) {
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty('--lg-top-offset', (bar.offsetHeight + 12) + 'px');
+        }).observe(bar);
+      }
+    </script>
   </body>
 </html>
