@@ -38,6 +38,62 @@ h1{font-size:clamp(64px,10.2vw,156px);line-height:.82;letter-spacing:-.075em;mar
 </style>
 <link rel="stylesheet" href="./responsive.css?v=1"><link rel="stylesheet" href="./lg-design.css?v=4"><script src="./responsive.js?v=1" defer></script><link rel="stylesheet" href="./lg-interactions.css?v=1"><script src="./lg-interactions.js?v=1" defer></script><link rel="stylesheet" href="./home-personal-online.css?v=3"></head>
 <body data-lg-page="home">
+<!-- LG: abertura cinematográfica, independente da autenticação -->
+<script>
+(() => {
+  const key = 'lg.home.cinema.v1';
+  if (location.hash || new URLSearchParams(location.search).has('code') ||
+      !/\/(index\.html)?$/.test(location.pathname) || document.hidden) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches) return;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key,'1');
+  } catch { return; }
+
+  const overlay = document.createElement('div');
+  overlay.id = 'lg-cinema';
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483645;overflow:hidden;touch-action:none;';
+  const shadow = overlay.attachShadow({mode:'open'});
+  shadow.innerHTML = `<style>
+    .scene{position:absolute;inset:0;background:radial-gradient(ellipse at center,#220e39,#08070c 65%);animation:out 380ms 2080ms ease-in-out both}
+    .mark{position:absolute;top:50%;left:50%;width:min(28vw,160px,39vh);transform:translate(-50%,-50%);overflow:visible}
+    path{fill:white;stroke:#c99cff;stroke-width:1.7;stroke-dasharray:1;filter:drop-shadow(0 0 4px #9339ff);
+      animation:draw 840ms 70ms ease-in-out both,fillIn 410ms 880ms ease-in-out both,lineOut 410ms 1100ms ease-in-out both}
+    .letterG{fill:#ac70ff;animation-delay:250ms,880ms,1100ms}
+    .motto{position:absolute;top:calc(50% + min(19vh,86px,17vw));width:100%;text-align:center;
+      font:bold clamp(10px,2.8vw,15px) Arial;letter-spacing:.15em;color:#f1e7ff;animation:rise 360ms 1090ms ease-in-out both}
+    .burst{position:absolute;inset:0;background:#742de1;animation:open 410ms 1780ms ease-in-out both}
+    button{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:14px;color:white;background:transparent;
+      font:600 14px Arial;border:none;cursor:pointer;min-height:46px;padding:14px 19px}
+    @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes fillIn{from{fill-opacity:0}to{fill-opacity:1}}
+    @keyframes lineOut{to{stroke-opacity:0}}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes open{from{clip-path:circle(0% at center)}to{clip-path:circle(77% at center)}}
+    @keyframes out{to{opacity:0}}
+  </style><div class="scene"><svg class="mark" viewBox="0 0 84 67" aria-hidden="true"><path pathLength="1" class="letterL" d="M1 2h14v53h22v11H1z"/><path pathLength="1" class="letterG" d="M20 51L32 18l8-7h44l-5 12H44L34 51zm21-8 4-11h34L68 60l-7 6H38l5-11h14l5-12z"/></svg>
+    <div class="motto" aria-hidden="true">CIÊNCIA. MOVIMENTO. EVOLUÇÃO.</div>
+    <div class="burst"></div><button type="button" aria-label="Pular abertura">Pular →</button></div>`;
+  function close() {
+    clearTimeout(timer);
+    overlay.remove();
+    window.removeEventListener('keydown', close, true);
+    window.removeEventListener('pagehide', close);
+    window.removeEventListener('wheel', close);
+    document.removeEventListener('visibilitychange', close);
+    motion.removeEventListener?.('change', close);
+  }
+  const timer = setTimeout(close, 2500);
+  overlay.addEventListener('click', close);
+  window.addEventListener('keydown', close, true);
+  window.addEventListener('pagehide', close);
+  window.addEventListener('wheel', close, {passive:true});
+  document.addEventListener('visibilitychange', close);
+  motion.addEventListener?.('change', close);
+  document.body.prepend(overlay);
+})();
+</script>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header><div class="wrap"><nav aria-label="Navegação principal">
 <a class="brand" href="#top"><img src="./public/logo-lg.webp" alt=""><span>LUAN GUIRON</span></a>
