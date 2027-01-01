@@ -83,6 +83,10 @@
         show('Conferindo seu perfil…');
         const access = await window.LG_AUTH.access(client);
         passwordInput.value = '';
+        try {
+          const page = access.destination === './admin.html' ? 'admin' : 'portal';
+          sessionStorage.setItem('lg.login.transition.v1', JSON.stringify({page, at: Date.now()}));
+        } catch { /* Storage disabled: continue directly to the profile. */ }
         location.replace(access.destination);
       } catch (error) { show(window.LG_AUTH.message(error)); }
       finally { setBusy(false); }
