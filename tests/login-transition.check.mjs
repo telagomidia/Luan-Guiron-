@@ -4,12 +4,16 @@ const {chromium}=await import(process.env.PLAYWRIGHT_ENTRY||'playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined});
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url));
 try {
-  for(const [role,width,mode] of [['admin',390],['portal',390],['admin',1440],['portal',1440],['portal',390,'reduce'],['admin',390,'error'],['portal',390,'auto']]){
+  for(const [role,width,mode] of [['portal',390,'hidden'],['portal',390,'storage'],['admin',390],['portal',390],['admin',1440],['portal',1440],['portal',390,'reduce'],['admin',390,'error'],['portal',390,'auto']]){
     const page=await browser.newPage({viewport:{width,height:844},reducedMotion:mode==='reduce'?'reduce':'no-preference'});
     page.setDefaultTimeout(5000);
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(({role,mode})=>{
+      if(mode==='storage') Object.defineProperty(window,'sessionStorage',{get(){throw new Error('Blocked')}});
+      if(mode==='hidden' && location.pathname==='/portal.html'){
+        Object.defineProperty(document,'hidden',{configurable:true,value:true});
+      }
       window.LG_AUTH={
         createClient:()=>({auth:{getSession:()=>({data:{session:mode==='auto'}}),signInWithPassword:()=>({data:{session:true},error:mode==='error'?'invalid':null})}}),
         deadline:fn=>fn(),access:()=>({destination:'./'+role+'.html'}),message:()=> 'Senha inválida'
@@ -36,9 +40,15 @@ try {
       await page.getByText('Senha inválida').waitFor();
       assert.equal(await page.evaluate(()=>sessionStorage.getItem('lg.login.transition.v1')),null);
     }else{
-      await page.waitForURL('**/'+role+'.html');
-      if(!mode){
+      await page.waitForURL(url=>url.pathname==='/'+role+'.html');
+      if(mode==='hidden') await page.evaluate(()=>{
+        delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+      if(!mode || mode==='hidden' || mode==='storage'){
         await overlay.waitFor({state:'visible'});
+        assert.equal(new URL(page.url()).hash,'');
+        await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
         await page.waitForFunction(()=>document.querySelector('#lg-login-transition')?.shadowRoot.querySelector('div')?.style.opacity==='1');
         await overlay.waitFor({state:'detached'});
         await page.reload();
