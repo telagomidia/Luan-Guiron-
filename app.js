@@ -83,11 +83,12 @@
         show('Conferindo seu perfil…');
         const access = await window.LG_AUTH.access(client);
         passwordInput.value = '';
+        const at = Date.now();
         try {
           const page = access.destination === './admin.html' ? 'admin' : 'portal';
-          sessionStorage.setItem('lg.login.transition.v1', JSON.stringify({page, at: Date.now()}));
-        } catch { /* Storage disabled: continue directly to the profile. */ }
-        location.replace(access.destination);
+          sessionStorage.setItem('lg.login.transition.v1', JSON.stringify({page, at}));
+        } catch { /* The one-time fragment also works without storage. */ }
+        location.replace(access.destination + '#lg-enter=' + at);
       } catch (error) { show(window.LG_AUTH.message(error)); }
       finally { setBusy(false); }
     });

@@ -2,16 +2,24 @@
 (() => {
   'use strict';
   const key = 'lg.login.transition.v1';
+  const marker = /^#lg-enter=(\d{13})$/.exec(location.hash);
+  let at = marker ? Number(marker[1]) : 0;
+  if (marker) {
+    try { history.replaceState(history.state, '', location.pathname + location.search); }
+    catch { /* A stale marker expires even when history is unavailable. */ }
+  }
   try {
     const stamp = sessionStorage.getItem(key);
-    if (!stamp) return;
-    sessionStorage.removeItem(key);
-    const { page, at } = JSON.parse(stamp);
-    const age = Date.now() - at;
-    if (page !== document.body.dataset.lgPage || !(age >= 0 && age < 15000)) return;
-  } catch { return; }
+    if (stamp) {
+      sessionStorage.removeItem(key);
+      const saved = JSON.parse(stamp);
+      if (!marker && saved.page === document.body.dataset.lgPage) at = saved.at;
+    }
+  } catch { /* Storage is optional. */ }
+  const age = Date.now() - at;
+  if (!(age >= 0 && age < 30000)) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduce.matches || document.hidden) return;
+  if (reduce.matches) return;
   const logo = document.querySelector('body > header .brand img');
   if (!logo) return;
 
@@ -32,24 +40,37 @@
   const [L,G]=fly.querySelectorAll('path'), word=fly.querySelector('span');
   waves.innerHTML=['#e6d6ff','#b99aff','#9155f4','#7735e2','#6121c2'].map(c=>'<path fill="'+c+'"/>').join('');
   const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},ease=x=>1-(1-clamp(x))**3;
-  let raf, timer;
+  let raf, timer, begin = null, elapsed = 0;
   function finish(){
     cancelAnimationFrame(raf);
     clearTimeout(timer);
     host.remove();
     window.removeEventListener('pagehide',finish);
     window.removeEventListener('keydown',finish,true);
-    document.removeEventListener('visibilitychange',finish);
+    document.removeEventListener('visibilitychange',visibility);
   }
   window.addEventListener('pagehide',finish);
   window.addEventListener('keydown',finish,true);
-  document.addEventListener('visibilitychange',finish);
+  document.addEventListener('visibilitychange',visibility);
   host.addEventListener('click',finish);
-  timer=setTimeout(finish,2800);
+
   document.body.append(host);
-  const begin=performance.now();
+  function visibility(){
+    cancelAnimationFrame(raf);
+    clearTimeout(timer);
+    if (document.hidden) {
+      if (begin !== null) elapsed += Math.max(0, performance.now() - begin);
+      begin = null;
+      timer = setTimeout(finish, 15000);
+      return;
+    }
+    timer = setTimeout(finish, 4000);
+    raf = requestAnimationFrame(frame);
+  }
   function frame(now){
-    const t=now-begin;
+    if (document.hidden) { visibility(); return; }
+    if (begin === null) begin = now;
+    const t = elapsed + now - begin;
     if(t>=2180 || reduce.matches || document.querySelector('dialog[open]')){finish();return}
     const W=host.clientWidth,H=host.clientHeight;
     const land=smooth((t-1180)/880), reveal=smooth((t-710)/360);
@@ -77,5 +98,5 @@
 
     raf=requestAnimationFrame(frame);
   }
-  frame(begin);
+  visibility();
 })();
